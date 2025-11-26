@@ -1,0 +1,567 @@
+local v1 = game:GetService("Players")
+game:GetService("PathfindingService")
+game:GetService("VirtualInputManager")
+game:GetService("TeleportService")
+game:GetService("ReplicatedStorage")
+local _ = v1.LocalPlayer
+local v_u_2 = nil
+local v_u_3 = nil
+local v_u_4 = nil
+task.spawn(function()
+	-- upvalues: (ref) v_u_4, (ref) v_u_2, (ref) v_u_3
+	while task.wait() do
+		if workspace:FindFirstChild("Players") and workspace.Players:FindFirstChild("Killers") then
+			local v5, v6, v7 = pairs(workspace.Players.Killers:GetChildren())
+			while true do
+				local v8
+				v7, v8 = v5(v6, v7)
+				if v7 == nil then
+					break
+				end
+				if v8:GetAttribute("Username") and game.Players:FindFirstChild(v8:GetAttribute("Username")) then
+					v_u_4 = v8
+				end
+				if v8:GetAttribute("Username") == game.Players.LocalPlayer.Name then
+					v_u_2 = true
+				end
+			end
+			v_u_3 = not v_u_2
+		end
+	end
+end)
+local v9 = loadstring(game:HttpGet("https://raw.githubusercontent.com/KingScript663/gg/refs/heads/main/yyy"))().new()
+local v10 = v9:create_tab("Blatant", "rbxassetid://76499042599127")
+local v11 = v9:create_tab("Anti", "rbxassetid://10734951847")
+local v12 = v9:create_tab("Player", "rbxassetid://126017907477623")
+local v13 = v9:create_tab("World", "rbxassetid://85168909131990")
+v10:create_module({
+	["title"] = "Infinity Stamina",
+	["description"] = "Make Player Have Inf Stamina",
+	["section"] = "left",
+	["flag"] = "Infinity_Stamina",
+	["callback"] = function(p14)
+		_G.InfStamina = p14
+		if p14 then
+			task.spawn(function()
+				while _G.InfStamina do
+					local v15 = require(game.ReplicatedStorage:WaitForChild("Systems"):WaitForChild("Character"):WaitForChild("Game"):WaitForChild("Sprinting"))
+					if v15 then
+						v15.MaxStamina = math.huge
+						v15.Stamina = math.huge
+					end
+					task.wait()
+				end
+			end)
+		end
+	end
+})
+v10:create_module({
+	["title"] = "Auto Generator",
+	["description"] = "Auto Complete Generator",
+	["section"] = "right",
+	["flag"] = "Auto_Generator",
+	["callback"] = function(p16)
+		_G.AutoGeneral = p16
+		if p16 then
+			task.spawn(function()
+				while _G.AutoGeneral do
+					local v17 = workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("Ingame")
+					if v17 then
+						v17 = workspace.Map.Ingame:FindFirstChild("Map")
+					end
+					if v17 then
+						local v18, v19, v20 = ipairs(v17:GetChildren())
+						while true do
+							local v21
+							v20, v21 = v18(v19, v20)
+							if v20 == nil then
+								break
+							end
+							if v21.Name == "Generator" and v21:FindFirstChild("Remotes") and (v21.Remotes:FindFirstChild("RE") and (v21:FindFirstChild("Progress") and v21.Progress.Value ~= 100)) then
+								v21.Remotes.RE:FireServer()
+							end
+						end
+					end
+					task.wait(2)
+				end
+			end)
+		end
+	end
+})
+local v22 = v10:create_module({
+	["title"] = "ESP",
+	["description"] = "Esp Generator, Survivor And Killer",
+	["section"] = "left",
+	["flag"] = "esp",
+	["callback"] = function(_) end
+})
+v22:create_checkbox({
+	["title"] = "Generator Esp",
+	["flag"] = "Esp_Generator",
+	["callback"] = function(p23)
+		_G.generators = p23
+		task.spawn(function()
+			while _G.generators and task.wait(0.2) do
+				local v24 = workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("Ingame")
+				if v24 then
+					v24 = workspace.Map.Ingame:FindFirstChild("Map")
+				end
+				if v24 then
+					local v25, v26, v27 = pairs(v24:GetChildren())
+					while true do
+						local v28
+						v27, v28 = v25(v26, v27)
+						if v27 == nil then
+							break
+						end
+						if v28.Name == "Generator" and not v28:FindFirstChild("GenESP_Highlight") then
+							local v29 = Instance.new("Highlight")
+							v29.Name = "GenESP_Highlight"
+							v29.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+							v29.FillColor = Color3.fromRGB(255, 255, 0)
+							v29.OutlineTransparency = 0
+							v29.Parent = v28
+						end
+					end
+				end
+			end
+			local v30 = workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("Ingame")
+			if v30 then
+				v30 = workspace.Map.Ingame:FindFirstChild("Map")
+			end
+			if v30 then
+				local v31, v32, v33 = pairs(v30:GetChildren())
+				while true do
+					local v34
+					v33, v34 = v31(v32, v33)
+					if v33 == nil then
+						break
+					end
+					if v34.Name == "Generator" and v34:FindFirstChild("GenESP_Highlight") then
+						v34.GenESP_Highlight:Destroy()
+					end
+				end
+			end
+		end)
+	end
+})
+v22:create_checkbox({
+	["title"] = "Survivors Esp",
+	["flag"] = "Survivors_ESP",
+	["callback"] = function(p35)
+		_G.survivors = p35
+		task.spawn(function()
+			while _G.survivors and task.wait(0.2) do
+				local v36 = workspace:FindFirstChild("Players")
+				if v36 then
+					v36 = v36:FindFirstChild("Survivors")
+				end
+				if v36 then
+					local v37, v38, v39 = pairs(v36:GetChildren())
+					while true do
+						local v40
+						v39, v40 = v37(v38, v39)
+						if v39 == nil then
+							break
+						end
+						if not v40:FindFirstChild("SurvivorESP_Highlight") then
+							local v41 = Instance.new("Highlight")
+							v41.Name = "SurvivorESP_Highlight"
+							v41.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+							v41.FillColor = Color3.fromRGB(0, 255, 0)
+							v41.OutlineTransparency = 0
+							v41.Parent = v40
+						end
+					end
+				end
+			end
+			local v42 = workspace:FindFirstChild("Players")
+			if v42 then
+				v42 = v42:FindFirstChild("Survivors")
+			end
+			if v42 then
+				local v43, v44, v45 = pairs(v42:GetChildren())
+				while true do
+					local v46
+					v45, v46 = v43(v44, v45)
+					if v45 == nil then
+						break
+					end
+					if v46:FindFirstChild("SurvivorESP_Highlight") then
+						v46.SurvivorESP_Highlight:Destroy()
+					end
+				end
+			end
+		end)
+	end
+})
+v22:create_checkbox({
+	["title"] = "Killer Esp",
+	["flag"] = "Killer_ESP",
+	["callback"] = function(p47)
+		_G.killers = p47
+		task.spawn(function()
+			while _G.killers and task.wait(0.2) do
+				local v48 = workspace:FindFirstChild("Players")
+				if v48 then
+					v48 = v48:FindFirstChild("Killers")
+				end
+				if v48 then
+					local v49, v50, v51 = pairs(v48:GetChildren())
+					while true do
+						local v52
+						v51, v52 = v49(v50, v51)
+						if v51 == nil then
+							break
+						end
+						if not v52:FindFirstChild("KillerESP_Highlight") then
+							local v53 = Instance.new("Highlight")
+							v53.Name = "KillerESP_Highlight"
+							v53.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+							v53.FillColor = Color3.fromRGB(255, 0, 0)
+							v53.OutlineTransparency = 0
+							v53.Parent = v52
+						end
+					end
+				end
+			end
+			local v54 = workspace:FindFirstChild("Players")
+			if v54 then
+				v54 = v54:FindFirstChild("Killers")
+			end
+			if v54 then
+				local v55, v56, v57 = pairs(v54:GetChildren())
+				while true do
+					local v58
+					v57, v58 = v55(v56, v57)
+					if v57 == nil then
+						break
+					end
+					if v58:FindFirstChild("KillerESP_Highlight") then
+						v58.KillerESP_Highlight:Destroy()
+					end
+				end
+			end
+		end)
+	end
+})
+v10:create_module({
+	["title"] = "Auto Coin Flip",
+	["description"] = "Auto Use Coin Flip [Chance]",
+	["section"] = "left",
+	["flag"] = "Auto_Coin_Flip",
+	["callback"] = function(p59)
+		_G.coin = p59
+		task.spawn(function()
+			while _G.coin and task.wait(2.1) do
+				game:GetService("ReplicatedStorage"):WaitForChild("Modules"):WaitForChild("Network"):WaitForChild("RemoteEvent"):FireServer("UseActorAbility", "CoinFlip")
+			end
+		end)
+	end
+})
+local v60 = v10:create_module({
+	["title"] = "Killer",
+	["description"] = "Killer Function",
+	["section"] = "right",
+	["flag"] = "Killer_function",
+	["callback"] = function(_) end
+})
+v11:create_module({
+	["title"] = "Anti Acid",
+	["description"] = "Anti Acid",
+	["section"] = "left",
+	["flag"] = "Anti_Acid",
+	["callback"] = function(p61)
+		_G.AntiAcid = p61
+		if p61 then
+			task.spawn(function()
+				while _G.AntiAcid and task.wait(0.2) do
+					local v62 = workspace:FindFirstChild("Map")
+					if v62 then
+						v62 = v62:FindFirstChild("Ingame")
+					end
+					if v62 then
+						v62 = v62:FindFirstChild("Map")
+					end
+					if v62 then
+						local v63, v64, v65 = ipairs(v62:GetChildren())
+						while true do
+							local v66
+							v65, v66 = v63(v64, v65)
+							if v65 == nil then
+								break
+							end
+							if v66.Name == "AcidContainer" then
+								local v67, v68, v69 = ipairs(v66:GetChildren())
+								while true do
+									local v70
+									v69, v70 = v67(v68, v69)
+									if v69 == nil then
+										break
+									end
+									if v70:IsA("BasePart") then
+										v70.CanTouch = false
+									end
+								end
+							end
+						end
+					end
+				end
+			end)
+		end
+	end
+})
+v12:create_module({
+	["title"] = "Enable Noclip",
+	["description"] = "Make Players To Go Through Walls ",
+	["section"] = "left",
+	["flag"] = "Enable_Noclip",
+	["callback"] = function(p71)
+		if p71 == true then
+			game.StarterGui:SetCore("SendNotification", {
+				["Title"] = "WARNING:",
+				["Text"] = "You Will Get Kicked If You Are Inside A Wall For More Than A Second! Only Use For Small Shortcuts.",
+				["Duration"] = 9
+			})
+		end
+		_G.nokia = p71
+		local v_u_72 = {}
+		task.spawn(function()
+			-- upvalues: (ref) v_u_72
+			local v73 = game:GetService("Players").LocalPlayer
+			while task.wait() do
+				if not _G.nokia then
+					local v74, v75, v76 = pairs(v_u_72)
+					while true do
+						local v77
+						v76, v77 = v74(v75, v76)
+						if v76 == nil then
+							break
+						end
+						v77.CanCollide = true
+					end
+					break
+				end
+				if v73.Character then
+					local v78, v79, v80 = pairs(v73.Character:GetChildren())
+					while true do
+						local v81
+						v80, v81 = v78(v79, v80)
+						if v80 == nil then
+							break
+						end
+						if v81:IsA("BasePart") then
+							v_u_72[v81] = v81
+							v81.CanCollide = false
+						end
+					end
+				end
+			end
+		end)
+	end
+})
+v12:create_module({
+	["title"] = "Inf Jump",
+	["description"] = "Make Player Have Infinity Jump",
+	["section"] = "right",
+	["flag"] = "Enable_Jump2",
+	["callback"] = function(p82)
+		if p82 == false then
+			if _G.connection then
+				_G.connection:Disconnect()
+			end
+		else
+			_G.connection = game:GetService("UserInputService").JumpRequest:Connect(function()
+				pcall(function()
+					game.Players.LocalPlayer.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+				end)
+			end)
+		end
+	end
+})
+local v_u_83 = 0
+local v84 = v12:create_module({
+	["title"] = "Speed",
+	["description"] = "Change WalkSpeed [Safe]",
+	["section"] = "right",
+	["flag"] = "speed_walkspeed",
+	["callback"] = function(_) end
+})
+v84:create_slider({
+	["title"] = "WalkSpeed",
+	["flag"] = "Walk_Speed",
+	["minimum_value"] = 16,
+	["maximum_value"] = 100,
+	["value"] = 16,
+	["round_number"] = true,
+	["callback"] = function(p85)
+		-- upvalues: (ref) v_u_83
+		v_u_83 = p85
+	end
+})
+v84:create_checkbox({
+	["title"] = "Enable Speed",
+	["flag"] = "Enable_Change_WalkSpeed",
+	["callback"] = function(p86)
+		-- upvalues: (ref) v_u_83
+		_G.mhhmmm = p86
+		task.spawn(function()
+			-- upvalues: (ref) v_u_83
+			local v87 = game:GetService("Players").LocalPlayer
+			while task.wait() and _G.mhhmmm do
+				local v88 = v87.Character
+				if v88 then
+					v88 = v87.Character:FindFirstChild("Humanoid")
+				end
+				if v88 and v88.MoveDirection ~= Vector3.zero then
+					v87.Character:TranslateBy(v88.MoveDirection * v_u_83 * game:GetService("RunService").RenderStepped:Wait())
+				end
+			end
+		end)
+	end
+})
+v13:create_module({
+	["title"] = "Spectate Killer",
+	["description"] = "Spectate Killer",
+	["section"] = "left",
+	["flag"] = "Spectate_Killer",
+	["callback"] = function(p89)
+		if p89 then
+			local v90 = workspace:FindFirstChild("Players") and workspace.Players:FindFirstChild("Killers")
+			if v90 then
+				v90 = workspace.Players.Killers:GetChildren()[1]
+			end
+			if v90 then
+				workspace.CurrentCamera.CameraSubject = v90
+			end
+		else
+			pcall(function()
+				workspace.CurrentCamera.CameraSubject = game.Players.LocalPlayer.Character
+			end)
+		end
+	end
+})
+v60:create_checkbox({
+	["title"] = "Kill All",
+	["flag"] = "kill_all",
+	["callback"] = function(p91)
+		if not p91 then
+			return
+		end
+		if game.Players.LocalPlayer:GetNetworkPing() >= 0.3 then
+			p91:SetValue(false)
+			return game.StarterGui:SetCore("SendNotification", {
+				["Title"] = "Kill all stopped",
+				["Text"] = "kill all stopped because your ping is too high. try getting better wifi and try again",
+				["Duration"] = 9
+			})
+		end
+		if not (workspace:FindFirstChild("Players") and workspace.Players:FindFirstChild("Survivors")) then
+			p91:SetValue(false)
+			return
+		end
+		local v92, v93, v94 = pairs(workspace.Players.Survivors:GetChildren())
+		while true do
+			local v95
+			v94, v95 = v92(v93, v94)
+			if v94 == nil then
+				return
+			end
+			local v96 = v95:GetAttribute("Username")
+			local v97 = game.Players:FindFirstChild(v96)
+			if v97 then
+				local v98 = tick()
+				while tick() - v98 <= 15 do
+					if game.Players.LocalPlayer:GetNetworkPing() >= 0.3 then
+						p91:SetValue(false)
+						return game.StarterGui:SetCore("SendNotification", {
+							["Title"] = "Kill all stopped",
+							["Text"] = "kill all stopped because your ping is too high. try getting better wifi and try again",
+							["Duration"] = 9
+						})
+					end
+					if game.Players:FindFirstChild(v96) == nil or v97.Character == nil then
+						break
+					end
+					if v97.Character:FindFirstChild("Humanoid") == nil then
+						p91:SetValue(false)
+						return
+					end
+					if v97.Character.Humanoid.Health <= 0 then
+						break
+					end
+					if not p91 then
+						return
+					end
+					if workspace:FindFirstChild("Map") then
+						workspace.Map:FindFirstChild("Ingame")
+					end
+					game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = v97.Character.HumanoidRootPart.CFrame
+					game:GetService("ReplicatedStorage"):WaitForChild("Modules"):WaitForChild("Network"):WaitForChild("RemoteEvent"):FireServer("UseActorAbility", "Slash")
+					game:GetService("ReplicatedStorage"):WaitForChild("Modules"):WaitForChild("Network"):WaitForChild("RemoteEvent"):FireServer("UseActorAbility", "Punch")
+					task.wait()
+				end
+			end
+		end
+	end
+})
+local function v_u_99()
+	game.Lighting.Brightness = 2
+	game.Lighting.ClockTime = 14
+	game.Lighting.FogEnd = 100000
+	game.Lighting.GlobalShadows = false
+	game.Lighting.OutdoorAmbient = Color3.fromRGB(128, 128, 128)
+end
+v13:create_module({
+	["title"] = "Full Bright",
+	["description"] = "Full Bright",
+	["section"] = "right",
+	["flag"] = "Full_Bright",
+	["callback"] = function(p100)
+		-- upvalues: (ref) v_u_99
+		if p100 then
+			v_u_99()
+		end
+	end
+})
+v13:create_module({
+	["title"] = "No Fog",
+	["description"] = "No Fog",
+	["section"] = "right",
+	["flag"] = "no_fog",
+	["callback"] = function(p101)
+		if p101 then
+			local v102, v103, v104 = pairs(game.Lighting:GetDescendants())
+			while true do
+				local v105
+				v104, v105 = v102(v103, v104)
+				if v104 == nil then
+					break
+				end
+				if v105:IsA("Atmosphere") then
+					v105:Destroy()
+				end
+			end
+			game.Lighting.FogEnd = 999999
+		end
+	end
+})
+v11:create_module({
+	["title"] = "Anti 1x1x1x1 Popups",
+	["description"] = "Anti 1x1x1x1 Popups",
+	["section"] = "right",
+	["flag"] = "Anti_Popups",
+	["callback"] = function(p106)
+		_G.no1x = p106
+		task.spawn(function()
+			while _G.no1x and task.wait() do
+				local v107 = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("TemporaryUI")
+				if v107 and v107:FindFirstChild("1x1x1x1Popup") then
+					v107["1x1x1x1Popup"]:Destroy()
+					warn("yes its gone")
+				end
+			end
+		end)
+	end
+})
+v9:load()
